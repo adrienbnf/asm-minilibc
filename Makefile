@@ -1,0 +1,32 @@
+##
+## EPITECH PROJECT, 2024
+## delivery
+## File description:
+## Makefile
+##
+
+NAME	:=	libasm.so
+
+OBJ = $(SRC:.asm=.o)
+
+SRC	:=	my_strlen.asm	\
+
+%.o: %.asm
+	nasm -f elf64 $(SRC)
+
+$(NAME): $(OBJ)
+	ld -shared $(OBJ) -o $(NAME)
+
+all: $(NAME)
+
+clean:
+	rm -f *~
+	rm -f #*#
+	rm -f $(OBJ)
+
+fclean:	clean
+	rm -f $(NAME)
+
+re:	fclean all
+
+.PHONY:	all clean fclean re

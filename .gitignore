@@ -1,0 +1,4 @@
+*.o
+*.so
+main.c
+a.out
