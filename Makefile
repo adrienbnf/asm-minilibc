@@ -10,9 +10,10 @@ NAME	:=	libasm.so
 OBJ = $(SRC:.asm=.o)
 
 SRC	:=	my_strlen.asm	\
+		my_strchr.asm 	\
 
 %.o: %.asm
-	nasm -f elf64 $(SRC)
+	nasm -f elf64 $< -o $@
 
 $(NAME): $(OBJ)
 	ld -shared $(OBJ) -o $(NAME)
