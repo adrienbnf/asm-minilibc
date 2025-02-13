@@ -10,6 +10,7 @@ NAME	:=	libasm.so
 SRC	:=	my_strlen.asm	\
 		my_strchr.asm 	\
 		my_strrchr.asm 	\
+		my_memset.asm	\
 
 OBJ = $(SRC:.asm=.o)
 
