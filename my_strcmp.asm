@@ -6,7 +6,7 @@ strcmp:
 strcmp_loop:
     mov al, byte [rdi]
     mov dl, byte [rsi]
-    sub rdi, rsi
+    sub al, dl
     movsx rax, al
     cmp al, 0
     jne strcmp_end ;If characters are different return
