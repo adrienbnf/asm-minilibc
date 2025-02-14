@@ -1,5 +1,5 @@
 section .text
-   global strcmp
+   global strncmp
 strncmp:
     mov rax, 0 ;Initialize the return value to 0
 
