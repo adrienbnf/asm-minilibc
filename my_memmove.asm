@@ -6,11 +6,9 @@ memmove:
 memmove_loop:
     cmp rdx, 0 ;If no more byte to copy return
     je memmove_end
-    mov al, byte [rsi] ;Take first byte of store at pointer src
-    mov byte [rdi], al ;Copy to first byte stored at pointer dest
+    mov al, byte [rsi + rdx - 1] ;Take first byte of store at pointer src
+    mov byte [rdi + rdx - 1], al ;Copy to first byte stored at pointer dest
     dec rdx
-    inc rdi ;Passing to next adress of memory area
-    inc rsi ;Passing to next adress of memory area
     jmp memmove_loop
 
 memmove_end:
