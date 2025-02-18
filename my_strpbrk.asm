@@ -8,12 +8,12 @@ strpbrk_loop:
     jmp check_accept_list
 
 check_accept_list:
-    mov al, byte [rdx]
+    mov dl, byte [rdx]
 
-    cmp al, 0
+    cmp dl, 0
     je next_segment_char ;Go to next character of segment
 
-    cmp byte [rdi], al
+    cmp byte [rdi], dl
     je strpbrk_found ;End programm and return adress in rdi
 
     inc rdx
