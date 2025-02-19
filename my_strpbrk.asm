@@ -1,19 +1,19 @@
 section .text
    global strpbrk
 strpbrk:
-    mov rax, 0 ;Initialize the return value to NULL
+    xor rax, rax ;Initialize the return value to NULL
 
 strpbrk_loop:
     mov rdx, rsi ;Store beginning of accept in rdx
     jmp check_accept_list
 
 check_accept_list:
-    mov dl, byte [rdx]
+    mov al, byte [rdx]
 
-    cmp dl, 0
+    cmp al, 0
     je next_segment_char ;Go to next character of segment
 
-    cmp byte [rdi], dl
+    cmp byte [rdi], al
     je strpbrk_found ;End programm and return adress in rdi
 
     inc rdx
