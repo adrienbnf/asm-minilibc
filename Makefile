@@ -18,6 +18,7 @@ SRC	:=	my_strlen.asm	\
 		my_memmove.asm	\
 		my_strpbrk.asm 	\
 		my_strcspn.asm  \
+		my_strstr.asm	\
 
 OBJ = $(SRC:.asm=.o)
 
