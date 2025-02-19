@@ -6,8 +6,8 @@ memmove:
 memmove_loop:
     cmp rdx, 0 ;If no more byte to copy return
     je memmove_end
-    mov al, byte [rsi + rdx - 1] ;Replacing bytes by the end
-    mov byte [rdi + rdx - 1], al
+    mov cl, byte [rsi + rdx - 1] ;Replacing bytes by the end
+    mov byte [rdi + rdx - 1], cl
     dec rdx
     jmp memmove_loop
 
