@@ -11,12 +11,12 @@ strcspn_loop:
     jmp check_reject_list
 
 check_reject_list:
-    mov dl, byte [rdx]
+    mov cl, byte [rdx]
 
-    cmp dl, 0
+    cmp cl, 0
     je next_segment_char ;Go to next character of segment
 
-    cmp byte [rdi], dl
+    cmp byte [rdi], cl
     je strcspn_end ;End programm and return rax
 
     inc rdx
