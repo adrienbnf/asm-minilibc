@@ -10,25 +10,27 @@ strstr_loop:
     jmp check_needle
 
 check_needle:
+    mov al, byte [rdx] ;Stock char of the needle in al
 
-    cmp dl, 0
+    cmp al, 0 ;If all needle has been checked
     je strstr_found ;Needle is found at rdi adress
 
-    cmp cl, dl
+    cmp byte [rcx], al ;Check if char of needle and char of haystack part are equal
     jne next_segment_char ;Needle is not at rdi adress
 
-    inc rdx
-    inc rcx
+    inc rdx ;Check next character of needle
+    inc rcx ;Check next character of haystack
     jmp check_needle
 
 next_segment_char:
-    cmp byte [rdi], 0
-    je strstr_not_found ;If condition above is true, return NULL
+    cmp byte [rdi], 0 ;If end of the haystack string and not found yet
+    je strstr_not_found 
 
     inc rdi ;Pass to the next character
     jmp strstr_loop
 
 strstr_not_found
+    xor rax, rax ;Initialize return value to NULL
     ret ;Return NULL
 
 strstr_found
